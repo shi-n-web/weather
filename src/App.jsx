@@ -7,7 +7,10 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   async function fetchWeather() {
-    if (!city) return;
+    if (!city.trim()) {
+      setError("都市名を入力してください");
+      return;
+    }
 
     setLoading(true);
     setError("");
